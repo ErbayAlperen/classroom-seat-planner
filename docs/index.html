@@ -1,0 +1,951 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Classroom Seat Planner - Complete Documentation</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            line-height: 1.7;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 50px 40px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 3rem;
+            margin-bottom: 15px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+
+        .header .version {
+            font-size: 1.1rem;
+            opacity: 0.9;
+            margin-top: 10px;
+        }
+
+        .nav {
+            background: #f8f9fa;
+            padding: 15px 40px;
+            border-bottom: 2px solid #e0e0e0;
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .nav a {
+            color: #667eea;
+            text-decoration: none;
+            padding: 8px 16px;
+            border-radius: 5px;
+            transition: all 0.3s;
+            font-weight: 500;
+        }
+
+        .nav a:hover {
+            background: #667eea;
+            color: white;
+        }
+
+        .content {
+            padding: 50px 40px;
+        }
+
+        .section {
+            margin-bottom: 50px;
+            scroll-margin-top: 20px;
+        }
+
+        .section h2 {
+            color: #667eea;
+            font-size: 2rem;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 3px solid #667eea;
+        }
+
+        .section h3 {
+            color: #764ba2;
+            font-size: 1.5rem;
+            margin: 25px 0 15px;
+        }
+
+        .section h4 {
+            color: #555;
+            font-size: 1.2rem;
+            margin: 20px 0 10px;
+        }
+
+        .section p {
+            margin-bottom: 15px;
+            color: #555;
+            font-size: 1.05rem;
+        }
+
+        .section ul, .section ol {
+            margin: 15px 0 15px 30px;
+        }
+
+        .section li {
+            margin-bottom: 10px;
+            color: #555;
+        }
+
+        .btn {
+            display: inline-block;
+            background: #667eea;
+            color: white;
+            padding: 15px 35px;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: all 0.3s;
+            margin: 10px 10px 10px 0;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+        }
+
+        .btn:hover {
+            background: #5568d3;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn-large {
+            font-size: 1.3rem;
+            padding: 20px 50px;
+        }
+
+        .btn-success {
+            background: #28a745;
+            box-shadow: 0 4px 15px rgba(40, 167, 69, 0.3);
+        }
+
+        .btn-success:hover {
+            background: #218838;
+        }
+
+        .alert {
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+            border-left: 5px solid;
+        }
+
+        .alert-info {
+            background: #e3f2fd;
+            border-color: #2196f3;
+            color: #0d47a1;
+        }
+
+        .alert-success {
+            background: #d4edda;
+            border-color: #28a745;
+            color: #155724;
+        }
+
+        .alert-warning {
+            background: #fff3cd;
+            border-color: #ffc107;
+            color: #856404;
+        }
+
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            margin: 25px 0;
+        }
+
+        .feature-card {
+            background: #f8f9fa;
+            padding: 25px;
+            border-radius: 10px;
+            border-left: 5px solid #667eea;
+            transition: all 0.3s;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+
+        .feature-card h4 {
+            color: #667eea;
+            margin-bottom: 12px;
+            font-size: 1.3rem;
+        }
+
+        .feature-card p {
+            margin: 0;
+            font-size: 1rem;
+        }
+
+        .code-block {
+            background: #2d2d2d;
+            color: #f8f8f2;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+            font-family: 'Courier New', monospace;
+            overflow-x: auto;
+            font-size: 0.95rem;
+        }
+
+        .step-list {
+            counter-reset: step-counter;
+            list-style: none;
+            margin-left: 0;
+        }
+
+        .step-list li {
+            counter-increment: step-counter;
+            padding: 15px 15px 15px 60px;
+            margin-bottom: 15px;
+            background: #f8f9fa;
+            border-radius: 8px;
+            position: relative;
+        }
+
+        .step-list li::before {
+            content: counter(step-counter);
+            position: absolute;
+            left: 15px;
+            top: 15px;
+            background: #667eea;
+            color: white;
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 1.1rem;
+        }
+
+        .footer {
+            background: #2d2d2d;
+            color: white;
+            padding: 40px;
+            text-align: center;
+        }
+
+        .footer p {
+            margin: 10px 0;
+            color: #ccc;
+        }
+
+        code {
+            background: #f4f4f4;
+            padding: 3px 8px;
+            border-radius: 4px;
+            font-family: 'Courier New', monospace;
+            color: #e83e8c;
+            font-size: 0.9em;
+        }
+
+        .highlight {
+            background: #fff3cd;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-weight: 600;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+
+        table th, table td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+
+        table th {
+            background: #667eea;
+            color: white;
+            font-weight: 600;
+        }
+
+        table tr:hover {
+            background: #f8f9fa;
+        }
+
+        .video-container {
+            position: relative;
+            padding-bottom: 56.25%;
+            height: 0;
+            overflow: hidden;
+            margin: 20px 0;
+            border-radius: 8px;
+        }
+
+        @media (max-width: 768px) {
+            body {
+                padding: 10px;
+            }
+
+            .header {
+                padding: 30px 20px;
+            }
+
+            .header h1 {
+                font-size: 2rem;
+            }
+
+            .content {
+                padding: 30px 20px;
+            }
+
+            .nav {
+                padding: 10px 20px;
+                flex-direction: column;
+            }
+
+            .nav a {
+                display: block;
+                text-align: center;
+            }
+
+            .feature-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <h1>🪑 Classroom Seat Planner</h1>
+            <p style="font-size: 1.3rem;">Professional Seating Management Tool for Teachers</p>
+            <p class="version">Version 1.1.0 | January 2025</p>
+        </div>
+
+        <!-- Navigation -->
+        <div class="nav">
+            <a href="#quick-start">Quick Start</a>
+            <a href="#features">Features</a>
+            <a href="#how-to-use">How to Use</a>
+            <a href="#faq">FAQ</a>
+            <a href="#support">Support</a>
+            <a href="../index.html" style="background: #28a745; color: white;">🚀 Launch App</a>
+        </div>
+
+        <!-- Content -->
+        <div class="content">
+
+            <!-- Quick Start -->
+            <section id="quick-start" class="section">
+                <h2>🚀 Quick Start (30 Seconds!)</h2>
+
+                <div class="alert alert-success">
+                    <strong>✅ Already Installed!</strong> No setup needed. Just open the file and start using.
+                </div>
+
+                <ol class="step-list">
+                    <li><strong>Open the App</strong><br>
+                        Click the file: <code>index.html</code> in your file manager<br>
+                        Or click the button above: "Launch App"
+                    </li>
+                    <li><strong>Add Class Name (Optional)</strong><br>
+                        Enter a class name like "Math 101" or "Room 5A" in the sidebar
+                    </li>
+                    <li><strong>Add Students</strong><br>
+                        Type student names and click "Add Student"
+                    </li>
+                    <li><strong>Arrange Seats</strong><br>
+                        Drag students to seats OR use Random Assignment buttons
+                    </li>
+                    <li><strong>Customize Colors (Optional)</strong><br>
+                        Click "Change Colors" to try different color themes
+                    </li>
+                    <li><strong>Done!</strong><br>
+                        Export to PDF or save for later
+                    </li>
+                </ol>
+
+                <div style="text-align: center; margin: 40px 0;">
+                    <a href="../index.html" class="btn btn-large btn-success">
+                        ▶ Start Using Classroom Seat Planner
+                    </a>
+                </div>
+
+                <div class="alert alert-info">
+                    <strong>💡 First Time User?</strong> Click "Load Demo" in the app to see example data and try all features!
+                </div>
+            </section>
+
+            <!-- Features -->
+            <section id="features" class="section">
+                <h2>✨ Key Features</h2>
+
+                <div class="feature-grid">
+                    <div class="feature-card">
+                        <h4>👥 Student Management</h4>
+                        <p>Add, remove, and track students easily. Real-time statistics show seated vs. unseated students.</p>
+                    </div>
+
+                    <div class="feature-card">
+                        <h4>🖱️ Drag & Drop</h4>
+                        <p>Intuitive drag-and-drop interface. Move students between seats or from the list to any seat.</p>
+                    </div>
+
+                    <div class="feature-card">
+                        <h4>📐 Flexible Layouts</h4>
+                        <p>Create classroom grids from 1×1 to 10×10. Adjust rows and columns to match your classroom.</p>
+                    </div>
+
+                    <div class="feature-card">
+                        <h4>🔒 Seat Locking</h4>
+                        <p>Lock specific seats for students with special needs. Locked seats can't be changed accidentally.</p>
+                    </div>
+
+                    <div class="feature-card">
+                        <h4>📝 Class Names</h4>
+                        <p>Label your classroom with custom names like "Math 101", "Room 5A". Helps organize multiple classes.</p>
+                    </div>
+
+                    <div class="feature-card">
+                        <h4>🎲 Smart Random Assignment</h4>
+                        <p>THREE ways to randomize: (1) Random All - assign all students, (2) Random One - assign one student at a time, (3) Click-to-Assign - click seats to assign random students.</p>
+                    </div>
+
+                    <div class="feature-card">
+                        <h4>🎨 Color Themes</h4>
+                        <p>Choose from 6 beautiful color schemes: Default, Ocean, Forest, Sunset, Night, and Candy. One-click switching!</p>
+                    </div>
+
+                    <div class="feature-card">
+                        <h4>📄 PDF Export</h4>
+                        <p>Print professional seating charts. Perfect for substitute teachers and documentation.</p>
+                    </div>
+
+                    <div class="feature-card">
+                        <h4>💾 Auto-Save</h4>
+                        <p>All changes saved automatically including class name, colors, students, and seats. Persists even after closing.</p>
+                    </div>
+
+                    <div class="feature-card">
+                        <h4>📱 Fully Mobile Responsive</h4>
+                        <p>Optimized for all devices! Touch-friendly interface with 44px+ touch targets. Works perfectly on desktop, tablet, and mobile phones. Landscape mode supported.</p>
+                    </div>
+
+                    <div class="feature-card">
+                        <h4>🌐 Offline Ready</h4>
+                        <p>No internet required after download. Works completely offline.</p>
+                    </div>
+
+                    <div class="feature-card">
+                        <h4>🎨 Modern Design</h4>
+                        <p>Clean, professional interface. Easy to use for teachers of all tech levels.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- How to Use -->
+            <section id="how-to-use" class="section">
+                <h2>📖 Complete User Guide</h2>
+
+                <h3>1. Setting a Class Name (NEW in v1.1)</h3>
+                <p>Give your classroom a custom name:</p>
+                <ul>
+                    <li><strong>Enter Name:</strong> Type in the "Class Name" field at the top of the sidebar</li>
+                    <li><strong>Examples:</strong> "Math 101", "Room 5A", "3rd Grade - Morning", "Advanced Biology"</li>
+                    <li><strong>Display:</strong> Your class name appears below the input field</li>
+                    <li><strong>Auto-Save:</strong> The name is saved automatically and persists across sessions</li>
+                </ul>
+
+                <div class="alert alert-info">
+                    <strong>Tip:</strong> Class names help you organize multiple classroom layouts if you teach different classes!
+                </div>
+
+                <h3>2. Adding Students</h3>
+                <p>Managing your student list is simple:</p>
+                <ul>
+                    <li><strong>Add a Student:</strong> Type the name in the input field and click "Add Student" or press Enter</li>
+                    <li><strong>Remove a Student:</strong> Click the "Remove" button next to any student name</li>
+                    <li><strong>View Statistics:</strong> See total students and how many are seated at the bottom of the panel</li>
+                </ul>
+
+                <div class="alert alert-info">
+                    <strong>Tip:</strong> Student names must be unique. The system will alert you if you try to add a duplicate.
+                </div>
+
+                <h3>3. Creating Your Classroom Layout</h3>
+                <p>Customize the seating grid to match your physical classroom:</p>
+                <ul>
+                    <li><strong>Change Rows:</strong> Enter a number (1-10) in the "Rows" field</li>
+                    <li><strong>Change Columns:</strong> Enter a number (1-10) in the "Columns" field</li>
+                    <li><strong>Apply Changes:</strong> Click the "Apply" button</li>
+                    <li><strong>Reset Layout:</strong> Click "Reset Layout" to return to default (4×6)</li>
+                </ul>
+
+                <div class="alert alert-warning">
+                    <strong>Note:</strong> Changing layout size may remove some seated students if you reduce the number of seats.
+                </div>
+
+                <h3>4. Assigning Seats (5 Methods - NEW in v1.1!)</h3>
+
+                <h4>Method A: Drag from Student List</h4>
+                <ol>
+                    <li>Click and hold a student name in the left panel</li>
+                    <li>Drag to the desired seat in the classroom grid</li>
+                    <li>Release to assign</li>
+                </ol>
+
+                <h4>Method B: Random All Assignment</h4>
+                <ol>
+                    <li>Make sure you have students in the list</li>
+                    <li>Click "🎲 Random All" button</li>
+                    <li>Confirm the action</li>
+                    <li>All unseated students will be randomly assigned across ALL empty seats</li>
+                </ol>
+
+                <div class="alert alert-success">
+                    <strong>NEW:</strong> Random All now truly randomizes across entire classroom - not just first row!
+                </div>
+
+                <h4>Method C: Random One Assignment (NEW!)</h4>
+                <ol>
+                    <li>Click "🎯 Random One" button</li>
+                    <li>ONE random student will be assigned to ONE random seat</li>
+                    <li>Perfect for incremental seating or games</li>
+                    <li>Click multiple times to assign students one by one</li>
+                </ol>
+
+                <h4>Method D: Click-to-Assign Mode (NEW!)</h4>
+                <ol>
+                    <li>Click "👆 Click to Assign" button to activate mode (button will highlight)</li>
+                    <li>Click any empty seat in the classroom</li>
+                    <li>A random student will be assigned to that specific seat</li>
+                    <li>Click the button again to deactivate the mode</li>
+                </ol>
+
+                <div class="alert alert-info">
+                    <strong>Tip:</strong> Click-to-Assign is great for choosing specific seats while still randomizing students!
+                </div>
+
+                <h4>Method E: Move Between Seats</h4>
+                <ol>
+                    <li>Click and hold an occupied seat</li>
+                    <li>Drag to another seat</li>
+                    <li>Release to swap positions</li>
+                </ol>
+
+                <h3>5. Customizing Colors (NEW in v1.1!)</h3>
+                <p>Choose from 6 beautiful color schemes:</p>
+                <ol>
+                    <li>Click the "🎨 Change Colors" button in the toolbar</li>
+                    <li>The color scheme will cycle through: Default → Ocean → Forest → Sunset → Night → Candy</li>
+                    <li>Each theme changes seat colors, locked seat colors, and occupied seat colors</li>
+                    <li>Your selection is saved automatically</li>
+                </ol>
+
+                <p><strong>Available Color Schemes:</strong></p>
+                <ul>
+                    <li><strong>Default:</strong> Purple gradient - professional and calm</li>
+                    <li><strong>Ocean:</strong> Blue tones - soothing water theme</li>
+                    <li><strong>Forest:</strong> Green shades - natural and fresh</li>
+                    <li><strong>Sunset:</strong> Orange/amber - warm and energetic</li>
+                    <li><strong>Night:</strong> Dark gray - sophisticated and modern</li>
+                    <li><strong>Candy:</strong> Pink/cyan - fun and vibrant</li>
+                </ul>
+
+                <div class="alert alert-success">
+                    <strong>Tip:</strong> Different colors for different classes helps you visually organize!
+                </div>
+
+                <h3>6. Using Seat Locking</h3>
+                <p>Lock seats to prevent accidental changes:</p>
+                <ol>
+                    <li>Assign a student to a seat first</li>
+                    <li>Click the "Lock" button on that seat</li>
+                    <li>The seat will show a lock icon (🔒) and yellow border</li>
+                    <li>Locked seats cannot be dragged or reassigned</li>
+                    <li>Click "Unlock" to remove the lock</li>
+                </ol>
+
+                <p><strong>When to use locking:</strong></p>
+                <ul>
+                    <li>Students with IEP seating requirements</li>
+                    <li>Front-row assignments for attention needs</li>
+                    <li>Special accommodations (near door, by window)</li>
+                    <li>Preventing accidental changes during planning</li>
+                </ul>
+
+                <h3>7. Exporting to PDF</h3>
+                <ol>
+                    <li>Arrange your classroom as desired</li>
+                    <li>Click "Export to PDF" button</li>
+                    <li>Your browser's print dialog will open</li>
+                    <li>Choose "Save as PDF" as destination</li>
+                    <li>Select "Landscape" orientation (recommended)</li>
+                    <li>Click "Save" or "Print"</li>
+                </ol>
+
+                <div class="alert alert-success">
+                    <strong>Perfect for:</strong> Sharing with substitute teachers, keeping in records, posting in classroom.
+                </div>
+
+                <h3>6. Clearing and Resetting</h3>
+                <ul>
+                    <li><strong>Clear Individual Seat:</strong> Click "Clear" button on any occupied seat</li>
+                    <li><strong>Clear All Seats:</strong> Click "Clear All Seats" - students return to list</li>
+                    <li><strong>Reset Layout:</strong> Returns to default 4×6 grid and clears all seats</li>
+                </ul>
+
+                <h3>7. Saving Your Work</h3>
+                <p>Your work is saved <strong>automatically</strong> to your browser:</p>
+                <ul>
+                    <li>Every change is saved instantly</li>
+                    <li>Data persists even after closing browser</li>
+                    <li>Click "Save" button for manual save (optional)</li>
+                    <li>Works offline - no internet needed</li>
+                </ul>
+
+                <div class="alert alert-warning">
+                    <strong>Important:</strong> Data is saved per browser. If you clear browser data, your classroom will be reset.
+                </div>
+            </section>
+
+            <!-- System Requirements -->
+            <section id="requirements" class="section">
+                <h2>💻 System Requirements</h2>
+
+                <h3>Supported Browsers</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Browser</th>
+                            <th>Minimum Version</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Google Chrome</td>
+                            <td>90+</td>
+                            <td>✅ Fully Tested</td>
+                        </tr>
+                        <tr>
+                            <td>Mozilla Firefox</td>
+                            <td>88+</td>
+                            <td>✅ Fully Tested</td>
+                        </tr>
+                        <tr>
+                            <td>Safari</td>
+                            <td>14+</td>
+                            <td>✅ Fully Tested</td>
+                        </tr>
+                        <tr>
+                            <td>Microsoft Edge</td>
+                            <td>90+</td>
+                            <td>✅ Fully Tested</td>
+                        </tr>
+                        <tr>
+                            <td>Opera</td>
+                            <td>76+</td>
+                            <td>✅ Compatible</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <h3>What You Need</h3>
+                <ul>
+                    <li>✅ A modern web browser (see above)</li>
+                    <li>✅ JavaScript enabled (usually on by default)</li>
+                    <li>❌ No server required</li>
+                    <li>❌ No internet connection needed</li>
+                    <li>❌ No installation process</li>
+                    <li>❌ No database required</li>
+                </ul>
+            </section>
+
+            <!-- FAQ -->
+            <section id="faq" class="section">
+                <h2>❓ Frequently Asked Questions</h2>
+
+                <h3>General Questions</h3>
+
+                <h4>Q: Do I need internet to use this?</h4>
+                <p><strong>A:</strong> No! After downloading, it works completely offline. Perfect for schools with limited connectivity.</p>
+
+                <h4>Q: Where is my data stored?</h4>
+                <p><strong>A:</strong> All data is stored locally in your browser's storage. Nothing is sent to any server. Your student data stays private on your computer.</p>
+
+                <h4>Q: Can I use this on my tablet, iPad, or smartphone?</h4>
+                <p><strong>A:</strong> Absolutely! Version 1.1 includes comprehensive mobile optimization with touch-friendly interface (44px+ touch targets), responsive layouts for all screen sizes, and landscape mode support. Drag-and-drop works perfectly with touch. Tested on iOS and Android devices.</p>
+
+                <h4>Q: How many students can I add?</h4>
+                <p><strong>A:</strong> Technically unlimited, but practical limit is 100 students (10×10 classroom layout).</p>
+
+                <h3>New Features (v1.1)</h3>
+
+                <h4>Q: What's new in version 1.1?</h4>
+                <p><strong>A:</strong> Five major improvements: (1) Fixed random assignment to truly randomize across all seats, (2) Class name labels, (3) Six color themes, (4) Random One button for incremental assignment, (5) Click-to-Assign mode for interactive seating.</p>
+
+                <h4>Q: How do I use the color themes?</h4>
+                <p><strong>A:</strong> Click the "🎨 Change Colors" button in the toolbar. It cycles through 6 themes: Default, Ocean, Forest, Sunset, Night, and Candy. Your choice is saved automatically!</p>
+
+                <h4>Q: What's the difference between "Random All" and "Random One"?</h4>
+                <p><strong>A:</strong> "Random All" assigns ALL unseated students at once to random seats. "Random One" assigns just ONE student to ONE seat each time you click - perfect for games or incremental planning.</p>
+
+                <h4>Q: How does Click-to-Assign mode work?</h4>
+                <p><strong>A:</strong> Click the "👆 Click to Assign" button to activate it (button will highlight). Then click any empty seat to assign a random student to that specific seat. Great for choosing seats while keeping students random!</p>
+
+                <h4>Q: Do my class name and color choices save?</h4>
+                <p><strong>A:</strong> Yes! Both are automatically saved in your browser storage along with your students and seating arrangement.</p>
+
+                <h3>Usage Questions</h3>
+
+                <h4>Q: Can I have multiple classrooms?</h4>
+                <p><strong>A:</strong> Currently, one classroom per browser. But you can use the Class Name feature to label different setups, and export each to PDF. Or use different browsers for different classes.</p>
+
+                <h4>Q: What if I accidentally close the browser?</h4>
+                <p><strong>A:</strong> No worries! All your data is automatically saved. Just reopen the file and everything will be there.</p>
+
+                <h4>Q: Can students have the same name?</h4>
+                <p><strong>A:</strong> No, student names must be unique. This prevents confusion when assigning seats.</p>
+
+                <h4>Q: How do I share my seating chart with others?</h4>
+                <p><strong>A:</strong> Use the "Export to PDF" feature to create a PDF file that you can email or print.</p>
+
+                <h3>Technical Questions</h3>
+
+                <h4>Q: Why isn't drag-and-drop working?</h4>
+                <p><strong>A:</strong> Make sure:</p>
+                <ul>
+                    <li>JavaScript is enabled in your browser</li>
+                    <li>You're using a supported browser</li>
+                    <li>The seat isn't locked (unlock it first)</li>
+                    <li>Try refreshing the page</li>
+                </ul>
+
+                <h4>Q: I cleared my browser data and lost everything!</h4>
+                <p><strong>A:</strong> Browser data clearing will remove your saved classroom. Always export to PDF as a backup. We recommend weekly PDF exports.</p>
+
+                <h4>Q: Can I customize the colors or appearance?</h4>
+                <p><strong>A:</strong> Yes! If you know CSS, you can edit the <code>css/styles.css</code> file to change colors, fonts, and layout.</p>
+
+                <h4>Q: Does this work on old computers?</h4>
+                <p><strong>A:</strong> As long as you have a modern browser (from last 3-4 years), it should work fine. The app is lightweight and fast.</p>
+
+                <h3>Troubleshooting</h3>
+
+                <h4>Q: The page looks broken or has no styling</h4>
+                <p><strong>A:</strong> Make sure all files are in the correct folders:</p>
+                <ul>
+                    <li><code>css/styles.css</code> exists</li>
+                    <li><code>js/app.js</code> exists</li>
+                    <li>Files haven't been moved or renamed</li>
+                </ul>
+
+                <h4>Q: Print preview looks weird</h4>
+                <p><strong>A:</strong> Try these settings:</p>
+                <ul>
+                    <li>Layout: Landscape orientation</li>
+                    <li>Scale: Fit to page</li>
+                    <li>Margins: Default</li>
+                </ul>
+            </section>
+
+            <!-- Tips & Best Practices -->
+            <section id="tips" class="section">
+                <h2>💡 Tips & Best Practices</h2>
+
+                <h3>For Classroom Management</h3>
+                <ul>
+                    <li><strong>Weekly Reviews:</strong> Adjust seating weekly based on student dynamics</li>
+                    <li><strong>Lock Strategic Seats:</strong> Use locks for students who work well together</li>
+                    <li><strong>Export Weekly:</strong> Keep PDF backups in case browser data is cleared</li>
+                    <li><strong>Monthly Rotation:</strong> Use random assignment to rotate students monthly</li>
+                    <li><strong>Special Needs First:</strong> Place and lock special accommodation seats first</li>
+                </ul>
+
+                <h3>For Efficiency</h3>
+                <ul>
+                    <li><strong>Use Demo Data:</strong> Click "Load Demo" to see how everything works</li>
+                    <li><strong>Set Layout Once:</strong> Configure rows/columns at start of semester</li>
+                    <li><strong>Random as Starting Point:</strong> Use random assignment, then fine-tune manually</li>
+                    <li><strong>Keep List Updated:</strong> Remove students who leave, add new ones immediately</li>
+                </ul>
+
+                <h3>For Substitute Teachers</h3>
+                <ul>
+                    <li><strong>Print Seating Chart:</strong> Always have PDF available for subs</li>
+                    <li><strong>Update After Changes:</strong> Re-export PDF whenever seating changes</li>
+                    <li><strong>Post in Classroom:</strong> Visible reference for everyone</li>
+                </ul>
+            </section>
+
+            <!-- File Structure -->
+            <section id="files" class="section">
+                <h2>📁 File Structure</h2>
+
+                <p>Understanding what each file does:</p>
+
+                <div class="code-block">
+classroom-seat-planner/
+├── index.html          ← Main application (open this!)
+├── css/
+│   └── styles.css      ← Styling and design
+├── js/
+│   └── app.js          ← All functionality
+├── docs/
+│   └── index.html      ← This documentation
+├── README.md           ← Quick overview
+└── LICENSE             ← License terms
+                </div>
+
+                <p><strong>Important Files:</strong></p>
+                <ul>
+                    <li><code>index.html</code> - The main app. This is what you open to use the planner.</li>
+                    <li><code>css/styles.css</code> - Makes everything look nice. Don't delete!</li>
+                    <li><code>js/app.js</code> - Makes everything work. Don't delete!</li>
+                    <li><code>docs/index.html</code> - This help file you're reading now.</li>
+                </ul>
+            </section>
+
+            <!-- Support -->
+            <section id="support" class="section">
+                <h2>🆘 Support & Contact</h2>
+
+                <div class="alert alert-info">
+                    <strong>Need Help?</strong> We're here to assist you!
+                </div>
+
+                <h3>Getting Support</h3>
+                <p>For questions, issues, or feature requests:</p>
+                <ul>
+                    <li><strong>GitHub Issues:</strong> Open an issue on the project repository</li>
+                    <li><strong>Check FAQ Above:</strong> Many common questions are answered above</li>
+                    <li><strong>Read Documentation:</strong> This guide covers most scenarios</li>
+                </ul>
+
+                <h3>What We Support</h3>
+                <ul>
+                    <li>✅ Installation and setup help</li>
+                    <li>✅ Bug fixes and technical issues</li>
+                    <li>✅ Feature usage questions</li>
+                    <li>✅ Browser compatibility problems</li>
+                </ul>
+
+                <h3>What We Don't Support</h3>
+                <ul>
+                    <li>❌ Custom feature development</li>
+                    <li>❌ Integration with other systems</li>
+                    <li>❌ Server configuration (no server needed anyway!)</li>
+                    <li>❌ Training sessions</li>
+                </ul>
+
+                <h3>Response Time</h3>
+                <p>We aim to respond within <strong>24-48 hours</strong> on business days.</p>
+            </section>
+
+            <!-- License -->
+            <section id="license" class="section">
+                <h2>📜 License Information</h2>
+
+                <p>This project is licensed under the <strong>MIT License</strong>.</p>
+
+                <h3>✅ You CAN:</h3>
+                <ul>
+                    <li>Use it for personal, school, and commercial projects</li>
+                    <li>Modify and customize the code</li>
+                    <li>Redistribute and share it freely</li>
+                    <li>Use it for unlimited classrooms/students</li>
+                </ul>
+
+                <h3>ℹ️ You MUST:</h3>
+                <ul>
+                    <li>Keep the original copyright and license notice in copies</li>
+                </ul>
+
+                <p>The software is provided "as is", without warranty of any kind. See <code>LICENSE</code> for complete terms.</p>
+            </section>
+
+            <!-- Version Info -->
+            <section id="version" class="section">
+                <h2>📌 Version Information</h2>
+
+                <table>
+                    <tbody>
+                        <tr>
+                            <td><strong>Current Version</strong></td>
+                            <td>1.0.0</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Release Date</strong></td>
+                            <td>March 2026</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Last Updated</strong></td>
+                            <td>March 2026</td>
+                        </tr>
+                        <tr>
+                            <td><strong>License</strong></td>
+                            <td>MIT</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <h3>Changelog</h3>
+                <h4>Version 1.0.0 (Initial Release)</h4>
+                <ul>
+                    <li>Student management system</li>
+                    <li>Dynamic classroom layouts (1-10 × 1-10)</li>
+                    <li>Drag-and-drop seating</li>
+                    <li>Smart random assignment (Random All, Random One, Click-to-Assign)</li>
+                    <li>Class name labeling</li>
+                    <li>6 color themes</li>
+                    <li>Seat locking functionality</li>
+                    <li>PDF export capability</li>
+                    <li>Auto-save to browser storage (includes colors &amp; class name)</li>
+                    <li>Demo data feature</li>
+                    <li>Responsive, touch-optimized mobile design</li>
+                    <li>Complete documentation</li>
+                </ul>
+            </section>
+
+        </div>
+
+        <!-- Footer -->
+        <div class="footer">
+            <p><strong>Classroom Seat Planner</strong></p>
+            <p>Professional Seating Management Tool for Teachers</p>
+            <p style="margin-top: 20px; font-size: 0.9rem;">Version 1.0.0 | © 2026 ErbayAlperen · MIT License</p>
+            <p style="margin-top: 20px;">
+                <a href="../index.html" style="color: #667eea; text-decoration: none; font-weight: bold;">← Back to App</a>
+            </p>
+        </div>
+    </div>
+</body>
+</html>

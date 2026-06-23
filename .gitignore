@@ -1,0 +1,17 @@
+# Deployment
+.vercel
+
+# Internal notes — kept on disk, excluded from the public repo
+SUBMISSION_INFO.txt
+PREVIEW_TIPS.txt
+
+# Build artifacts / distributable packages
+*.zip
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Editor folders
+.vscode/
+.idea/

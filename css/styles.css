@@ -1,0 +1,1242 @@
+/* ============================================
+   Classroom Seat Planner - Main Stylesheet
+   Version: 1.0.0
+   License: MIT
+   ============================================ */
+
+/* ============================================
+   CSS Variables for Easy Customization
+   ============================================ */
+:root {
+    /* Colors */
+    --color-primary: #667eea;
+    --color-primary-dark: #5568d3;
+    --color-secondary: #764ba2;
+    --color-success: #28a745;
+    --color-warning: #ffc107;
+    --color-danger: #dc3545;
+    --color-info: #17a2b8;
+    --color-gray-light: #f8f9fa;
+    --color-gray: #6c757d;
+    --color-gray-dark: #343a40;
+    --color-border: #e0e0e0;
+    --color-text: #333;
+    --color-text-light: #666;
+    --color-white: #ffffff;
+
+    /* Seat color scheme (dynamically updated by JavaScript) */
+    --seat-empty-color: #f8f9fa;
+    --seat-occupied-color: #667eea;
+    --seat-locked-color: #ffd93d;
+
+    /* Spacing */
+    --spacing-xs: 5px;
+    --spacing-sm: 10px;
+    --spacing-md: 15px;
+    --spacing-lg: 20px;
+    --spacing-xl: 30px;
+
+    /* Border Radius */
+    --radius-sm: 3px;
+    --radius-md: 5px;
+    --radius-lg: 8px;
+    --radius-xl: 10px;
+
+    /* Shadows */
+    --shadow-sm: 0 2px 4px rgba(0, 0, 0, 0.1);
+    --shadow-md: 0 4px 8px rgba(0, 0, 0, 0.15);
+    --shadow-lg: 0 10px 30px rgba(0, 0, 0, 0.2);
+
+    /* Transitions */
+    --transition-fast: 0.15s ease;
+    --transition-normal: 0.2s ease;
+    --transition-slow: 0.3s ease;
+
+    /* Z-index */
+    --z-skip-link: 1000;
+    --z-modal: 900;
+    --z-dropdown: 800;
+}
+
+/* ============================================
+   Reset & Base Styles
+   ============================================ */
+*,
+*::before,
+*::after {
+    margin: 0;
+    padding: 0;
+    -webkit-box-sizing: border-box;
+    -moz-box-sizing: border-box;
+    box-sizing: border-box;
+}
+
+html {
+    font-size: 16px;
+    -webkit-text-size-adjust: 100%;
+    -ms-text-size-adjust: 100%;
+    scroll-behavior: smooth;
+    -webkit-tap-highlight-color: rgba(102, 126, 234, 0.2);
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Helvetica Neue', sans-serif;
+    background: -webkit-linear-gradient(135deg, var(--color-primary) 0%, var(--color-secondary) 100%);
+    background: -moz-linear-gradient(135deg, var(--color-primary) 0%, var(--color-secondary) 100%);
+    background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-secondary) 100%);
+    min-height: 100vh;
+    padding: var(--spacing-lg);
+    color: var(--color-text);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    /* Touch optimization */
+    -webkit-touch-callout: none;
+    touch-action: manipulation;
+}
+
+/* ============================================
+   Accessibility
+   ============================================ */
+.skip-link {
+    position: absolute;
+    top: -40px;
+    left: 0;
+    background: var(--color-primary);
+    color: var(--color-white);
+    padding: var(--spacing-sm) var(--spacing-md);
+    text-decoration: none;
+    border-radius: 0 0 var(--radius-md) 0;
+    z-index: var(--z-skip-link);
+    -webkit-transition: top var(--transition-fast);
+    -moz-transition: top var(--transition-fast);
+    transition: top var(--transition-fast);
+}
+
+.skip-link:focus {
+    top: 0;
+    outline: 3px solid var(--color-warning);
+    outline-offset: 2px;
+}
+
+.visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border-width: 0;
+}
+
+/* Focus Styles */
+*:focus {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
+}
+
+*:focus:not(:focus-visible) {
+    outline: none;
+}
+
+*:focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
+}
+
+/* ============================================
+   Container
+   ============================================ */
+.container {
+    max-width: 1400px;
+    margin: 0 auto;
+    width: 100%;
+}
+
+/* ============================================
+   Header
+   ============================================ */
+.header {
+    text-align: center;
+    color: var(--color-white);
+    margin-bottom: var(--spacing-xl);
+}
+
+.header h1 {
+    font-size: clamp(2rem, 5vw, 2.5rem);
+    margin-bottom: var(--spacing-sm);
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+    font-weight: 700;
+}
+
+.subtitle {
+    font-size: clamp(1rem, 2vw, 1.1rem);
+    opacity: 0.9;
+}
+
+/* ============================================
+   Main Layout
+   ============================================ */
+.main-content {
+    display: -webkit-box;
+    display: -moz-box;
+    display: -ms-flexbox;
+    display: flex;
+    gap: var(--spacing-lg);
+    -webkit-box-align: start;
+    -moz-box-align: start;
+    -ms-flex-align: start;
+    align-items: flex-start;
+}
+
+/* ============================================
+   Sidebar - Student List
+   ============================================ */
+.sidebar {
+    -webkit-box-flex: 0;
+    -moz-box-flex: 0;
+    -ms-flex: 0 0 280px;
+    flex: 0 0 280px;
+}
+
+.panel {
+    background: var(--color-white);
+    border-radius: var(--radius-xl);
+    padding: var(--spacing-lg);
+    -webkit-box-shadow: var(--shadow-lg);
+    -moz-box-shadow: var(--shadow-lg);
+    box-shadow: var(--shadow-lg);
+}
+
+.panel h2 {
+    font-size: 1.5rem;
+    margin-bottom: var(--spacing-md);
+    color: var(--color-primary);
+    font-weight: 600;
+}
+
+.student-controls {
+    margin-bottom: var(--spacing-md);
+}
+
+.input-field {
+    width: 100%;
+    padding: var(--spacing-sm);
+    border: 2px solid var(--color-border);
+    border-radius: var(--radius-md);
+    font-size: 14px;
+    margin-bottom: var(--spacing-sm);
+    -webkit-transition: border-color var(--transition-slow);
+    -moz-transition: border-color var(--transition-slow);
+    transition: border-color var(--transition-slow);
+    font-family: inherit;
+}
+
+.input-field:hover {
+    border-color: var(--color-primary);
+}
+
+.input-field:focus {
+    border-color: var(--color-primary);
+    outline: 3px solid rgba(102, 126, 234, 0.1);
+}
+
+.student-list {
+    max-height: 500px;
+    overflow-y: auto;
+    margin-bottom: var(--spacing-md);
+    -webkit-overflow-scrolling: touch;
+}
+
+.student-item {
+    background: var(--color-gray-light);
+    padding: 12px;
+    margin-bottom: 8px;
+    border-radius: var(--radius-md);
+    cursor: -webkit-grab;
+    cursor: -moz-grab;
+    cursor: grab;
+    display: -webkit-box;
+    display: -moz-box;
+    display: -ms-flexbox;
+    display: flex;
+    -webkit-box-pack: justify;
+    -moz-box-pack: justify;
+    -ms-flex-pack: justify;
+    justify-content: space-between;
+    -webkit-box-align: center;
+    -moz-box-align: center;
+    -ms-flex-align: center;
+    align-items: center;
+    -webkit-transition: all var(--transition-normal);
+    -moz-transition: all var(--transition-normal);
+    transition: all var(--transition-normal);
+    border: 2px solid transparent;
+    position: relative;
+}
+
+.student-item:hover {
+    background: #e9ecef;
+    -webkit-transform: translateX(5px);
+    -moz-transform: translateX(5px);
+    -ms-transform: translateX(5px);
+    transform: translateX(5px);
+}
+
+.student-item:focus {
+    border-color: var(--color-primary);
+}
+
+.student-item.dragging {
+    opacity: 0.5;
+    cursor: -webkit-grabbing;
+    cursor: -moz-grabbing;
+    cursor: grabbing;
+}
+
+.student-item.seated {
+    background: #d4edda;
+    border-color: var(--color-success);
+}
+
+.student-name {
+    font-weight: 500;
+    -webkit-box-flex: 1;
+    -moz-box-flex: 1;
+    -ms-flex: 1;
+    flex: 1;
+    word-break: break-word;
+}
+
+.student-remove {
+    background: var(--color-danger);
+    color: var(--color-white);
+    border: none;
+    padding: 4px var(--spacing-sm);
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    font-size: 12px;
+    -webkit-transition: background var(--transition-normal);
+    -moz-transition: background var(--transition-normal);
+    transition: background var(--transition-normal);
+    font-family: inherit;
+}
+
+.student-remove:hover {
+    background: #c82333;
+}
+
+.student-remove:focus {
+    outline: 2px solid var(--color-danger);
+}
+
+.sidebar-stats {
+    padding-top: var(--spacing-md);
+    border-top: 2px solid var(--color-border);
+    text-align: center;
+    color: var(--color-text-light);
+    font-size: 14px;
+}
+
+/* ============================================
+   Main Classroom Area
+   ============================================ */
+.classroom-area {
+    -webkit-box-flex: 1;
+    -moz-box-flex: 1;
+    -ms-flex: 1;
+    flex: 1;
+    background: var(--color-white);
+    border-radius: var(--radius-xl);
+    padding: var(--spacing-lg);
+    -webkit-box-shadow: var(--shadow-lg);
+    -moz-box-shadow: var(--shadow-lg);
+    box-shadow: var(--shadow-lg);
+}
+
+/* ============================================
+   Toolbar
+   ============================================ */
+.toolbar {
+    display: -webkit-box;
+    display: -moz-box;
+    display: -ms-flexbox;
+    display: flex;
+    gap: var(--spacing-md);
+    margin-bottom: var(--spacing-lg);
+    padding-bottom: var(--spacing-md);
+    border-bottom: 2px solid var(--color-border);
+    -ms-flex-wrap: wrap;
+    flex-wrap: wrap;
+}
+
+.toolbar-group {
+    display: -webkit-box;
+    display: -moz-box;
+    display: -ms-flexbox;
+    display: flex;
+    gap: var(--spacing-sm);
+    -webkit-box-align: center;
+    -moz-box-align: center;
+    -ms-flex-align: center;
+    align-items: center;
+}
+
+/* ============================================
+   Buttons
+   ============================================ */
+.btn {
+    padding: var(--spacing-sm) var(--spacing-lg);
+    border: none;
+    border-radius: var(--radius-md);
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 500;
+    -webkit-transition: all var(--transition-normal);
+    -moz-transition: all var(--transition-normal);
+    transition: all var(--transition-normal);
+    white-space: nowrap;
+    font-family: inherit;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    appearance: none;
+}
+
+.btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.btn-primary {
+    background: var(--color-primary);
+    color: var(--color-white);
+}
+
+.btn-primary:hover:not(:disabled) {
+    background: var(--color-primary-dark);
+    -webkit-transform: translateY(-2px);
+    -moz-transform: translateY(-2px);
+    -ms-transform: translateY(-2px);
+    transform: translateY(-2px);
+    -webkit-box-shadow: 0 4px 8px rgba(102, 126, 234, 0.3);
+    -moz-box-shadow: 0 4px 8px rgba(102, 126, 234, 0.3);
+    box-shadow: 0 4px 8px rgba(102, 126, 234, 0.3);
+}
+
+.btn-secondary {
+    background: var(--color-gray);
+    color: var(--color-white);
+}
+
+.btn-secondary:hover:not(:disabled) {
+    background: #5a6268;
+    -webkit-transform: translateY(-2px);
+    -moz-transform: translateY(-2px);
+    -ms-transform: translateY(-2px);
+    transform: translateY(-2px);
+}
+
+.btn-action {
+    background: #ff6b6b;
+    color: var(--color-white);
+}
+
+.btn-action:hover:not(:disabled) {
+    background: #ee5a52;
+    -webkit-transform: translateY(-2px);
+    -moz-transform: translateY(-2px);
+    -ms-transform: translateY(-2px);
+    transform: translateY(-2px);
+}
+
+.btn-info {
+    background: #17a2b8;
+    color: var(--color-white);
+}
+
+.btn-info:hover:not(:disabled) {
+    background: #138496;
+    -webkit-transform: translateY(-2px);
+    -moz-transform: translateY(-2px);
+    -ms-transform: translateY(-2px);
+    transform: translateY(-2px);
+}
+
+.btn-info.active {
+    background: #0d6977;
+    box-shadow: inset 0 2px 4px rgba(0,0,0,0.2);
+    -webkit-transform: scale(0.98);
+    -moz-transform: scale(0.98);
+    -ms-transform: scale(0.98);
+    transform: scale(0.98);
+}
+
+.btn-success {
+    background: var(--color-success);
+    color: var(--color-white);
+}
+
+.btn-success:hover:not(:disabled) {
+    background: #218838;
+    -webkit-transform: translateY(-2px);
+    -moz-transform: translateY(-2px);
+    -ms-transform: translateY(-2px);
+    transform: translateY(-2px);
+}
+
+.input-small {
+    width: 60px;
+    padding: 8px;
+    border: 2px solid var(--color-border);
+    border-radius: var(--radius-md);
+    text-align: center;
+    font-family: inherit;
+    font-size: 14px;
+    -webkit-appearance: none;
+    -moz-appearance: textfield;
+    appearance: none;
+}
+
+.input-small::-webkit-inner-spin-button,
+.input-small::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+/* ============================================
+   Classroom Container
+   ============================================ */
+.classroom-container {
+    background: var(--color-gray-light);
+    padding: var(--spacing-xl);
+    border-radius: var(--radius-lg);
+}
+
+.front-label {
+    text-align: center;
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--color-primary);
+    margin-bottom: var(--spacing-lg);
+    padding: var(--spacing-sm);
+    background: var(--color-white);
+    border-radius: var(--radius-md);
+    border: 2px dashed var(--color-primary);
+}
+
+/* ============================================
+   Classroom Grid
+   ============================================ */
+.classroom-grid {
+    display: -ms-grid;
+    display: grid;
+    gap: var(--spacing-md);
+    -webkit-box-pack: center;
+    -moz-box-pack: center;
+    -ms-flex-pack: center;
+    justify-content: center;
+    margin: 0 auto;
+}
+
+.seat {
+    background: var(--seat-empty-color);
+    border: 2px dashed #ccc;
+    border-radius: var(--radius-lg);
+    padding: var(--spacing-lg);
+    min-height: 80px;
+    display: -webkit-box;
+    display: -moz-box;
+    display: -ms-flexbox;
+    display: flex;
+    -webkit-box-orient: vertical;
+    -webkit-box-direction: normal;
+    -moz-box-orient: vertical;
+    -moz-box-direction: normal;
+    -ms-flex-direction: column;
+    flex-direction: column;
+    -webkit-box-align: center;
+    -moz-box-align: center;
+    -ms-flex-align: center;
+    align-items: center;
+    -webkit-box-pack: center;
+    -moz-box-pack: center;
+    -ms-flex-pack: center;
+    justify-content: center;
+    cursor: pointer;
+    -webkit-transition: all var(--transition-normal);
+    -moz-transition: all var(--transition-normal);
+    transition: all var(--transition-normal);
+    position: relative;
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+    user-select: none;
+}
+
+.seat:hover {
+    border-color: var(--color-primary);
+    background: #f0f4ff;
+}
+
+.seat:focus {
+    border-color: var(--color-primary);
+    border-style: solid;
+}
+
+.seat.occupied {
+    background: var(--seat-occupied-color);
+    color: var(--color-white);
+    border: 2px solid var(--seat-occupied-color);
+}
+
+.seat.occupied:hover {
+    -webkit-transform: scale(1.05);
+    -moz-transform: scale(1.05);
+    -ms-transform: scale(1.05);
+    transform: scale(1.05);
+}
+
+.seat.locked {
+    border-color: var(--seat-locked-color);
+    border-style: solid;
+    background: var(--seat-locked-color);
+    opacity: 0.8;
+}
+
+.seat.locked.occupied {
+    background: var(--seat-locked-color);
+    border-color: var(--seat-locked-color);
+    color: var(--color-text);
+}
+
+.seat.drag-over {
+    background: #e3f2fd;
+    border-color: #2196f3;
+    border-style: solid;
+    -webkit-transform: scale(1.05);
+    -moz-transform: scale(1.05);
+    -ms-transform: scale(1.05);
+    transform: scale(1.05);
+}
+
+.seat-number {
+    font-size: 11px;
+    color: #999;
+    position: absolute;
+    top: var(--spacing-xs);
+    left: 8px;
+}
+
+.seat.occupied .seat-number {
+    color: rgba(255, 255, 255, 0.7);
+}
+
+.seat-name {
+    font-weight: 600;
+    font-size: 15px;
+    text-align: center;
+    word-wrap: break-word;
+    max-width: 100%;
+}
+
+.seat-controls {
+    margin-top: 8px;
+    display: -webkit-box;
+    display: -moz-box;
+    display: -ms-flexbox;
+    display: flex;
+    gap: var(--spacing-xs);
+}
+
+.seat-btn {
+    background: rgba(255, 255, 255, 0.3);
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    color: var(--color-white);
+    padding: 4px 8px;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    font-size: 11px;
+    -webkit-transition: all var(--transition-normal);
+    -moz-transition: all var(--transition-normal);
+    transition: all var(--transition-normal);
+    font-family: inherit;
+}
+
+.seat-btn:hover {
+    background: rgba(255, 255, 255, 0.5);
+}
+
+.lock-icon {
+    position: absolute;
+    top: var(--spacing-xs);
+    right: 8px;
+    font-size: 14px;
+}
+
+/* ============================================
+   Loading Indicator
+   ============================================ */
+.loading-indicator {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    -webkit-transform: translate(-50%, -50%);
+    -moz-transform: translate(-50%, -50%);
+    -ms-transform: translate(-50%, -50%);
+    transform: translate(-50%, -50%);
+    background: var(--color-white);
+    padding: var(--spacing-xl);
+    border-radius: var(--radius-xl);
+    -webkit-box-shadow: var(--shadow-lg);
+    -moz-box-shadow: var(--shadow-lg);
+    box-shadow: var(--shadow-lg);
+    text-align: center;
+    z-index: var(--z-modal);
+}
+
+.spinner {
+    width: 40px;
+    height: 40px;
+    border: 4px solid var(--color-border);
+    border-top-color: var(--color-primary);
+    border-radius: 50%;
+    -webkit-animation: spin 1s linear infinite;
+    -moz-animation: spin 1s linear infinite;
+    animation: spin 1s linear infinite;
+    margin: 0 auto var(--spacing-sm);
+}
+
+@-webkit-keyframes spin {
+    to { -webkit-transform: rotate(360deg); }
+}
+
+@-moz-keyframes spin {
+    to { -moz-transform: rotate(360deg); }
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+/* ============================================
+   Print Styles
+   ============================================ */
+.print-template {
+    display: none;
+}
+
+@media print {
+    body {
+        background: var(--color-white);
+        padding: 0;
+    }
+
+    .container,
+    .main-content,
+    .sidebar,
+    .toolbar,
+    .classroom-area {
+        display: none !important;
+    }
+
+    .print-template {
+        display: block !important;
+        padding: var(--spacing-lg);
+    }
+
+    .print-header h1 {
+        color: var(--color-text);
+        font-size: 24px;
+        margin-bottom: var(--spacing-sm);
+    }
+
+    .print-date {
+        color: var(--color-text-light);
+        margin-bottom: var(--spacing-lg);
+    }
+
+    .print-front {
+        text-align: center;
+        font-weight: 600;
+        padding: var(--spacing-sm);
+        border: 2px dashed var(--color-text);
+        margin-bottom: var(--spacing-lg);
+    }
+
+    .print-classroom {
+        display: grid;
+        gap: var(--spacing-sm);
+        margin-bottom: var(--spacing-lg);
+    }
+
+    .print-classroom .seat {
+        border: 2px solid var(--color-text);
+        padding: var(--spacing-md);
+        min-height: 60px;
+        page-break-inside: avoid;
+        -webkit-column-break-inside: avoid;
+        break-inside: avoid;
+    }
+
+    .print-classroom .seat.occupied {
+        background: #f0f0f0;
+        color: var(--color-text);
+    }
+
+    .print-classroom .seat.locked {
+        border-style: double;
+    }
+
+    .print-footer {
+        text-align: center;
+        color: #999;
+        font-size: 12px;
+        margin-top: var(--spacing-xl);
+        border-top: 1px solid #ccc;
+        padding-top: var(--spacing-sm);
+    }
+}
+
+/* ============================================
+   Scrollbar Styling
+   ============================================ */
+.student-list::-webkit-scrollbar {
+    width: 8px;
+}
+
+.student-list::-webkit-scrollbar-track {
+    background: #f1f1f1;
+    border-radius: var(--radius-xl);
+}
+
+.student-list::-webkit-scrollbar-thumb {
+    background: #888;
+    border-radius: var(--radius-xl);
+}
+
+.student-list::-webkit-scrollbar-thumb:hover {
+    background: #555;
+}
+
+/* Firefox Scrollbar */
+.student-list {
+    scrollbar-width: thin;
+    scrollbar-color: #888 #f1f1f1;
+}
+
+/* ============================================
+   Responsive Design - Enhanced Mobile Support
+   ============================================ */
+
+/* Tablet Landscape and Below (1024px) */
+@media (max-width: 1024px) {
+    .main-content {
+        -webkit-box-orient: vertical;
+        -webkit-box-direction: normal;
+        -moz-box-orient: vertical;
+        -moz-box-direction: normal;
+        -ms-flex-direction: column;
+        flex-direction: column;
+    }
+
+    .sidebar {
+        -webkit-box-flex: 1;
+        -moz-box-flex: 1;
+        -ms-flex: 1;
+        flex: 1;
+        width: 100%;
+        max-height: 400px;
+        overflow-y: auto;
+    }
+
+    .classroom-area {
+        -webkit-box-flex: 1;
+        -moz-box-flex: 1;
+        -ms-flex: 1;
+        flex: 1;
+        width: 100%;
+    }
+
+    .toolbar {
+        -webkit-box-orient: vertical;
+        -webkit-box-direction: normal;
+        -moz-box-orient: vertical;
+        -moz-box-direction: normal;
+        -ms-flex-direction: column;
+        flex-direction: column;
+        -webkit-box-align: stretch;
+        -moz-box-align: stretch;
+        -ms-flex-align: stretch;
+        align-items: stretch;
+        gap: var(--spacing-sm);
+    }
+
+    .toolbar-group {
+        -webkit-box-pack: center;
+        -moz-box-pack: center;
+        -ms-flex-pack: center;
+        justify-content: center;
+        flex-wrap: wrap;
+    }
+}
+
+/* Tablet Portrait (768px) */
+@media (max-width: 768px) {
+    body {
+        padding: var(--spacing-sm);
+    }
+
+    .header {
+        padding: var(--spacing-lg) var(--spacing-md);
+    }
+
+    .header h1 {
+        font-size: 1.8rem;
+    }
+
+    .panel {
+        padding: var(--spacing-md);
+    }
+
+    /* Enhanced touch targets for mobile */
+    .btn {
+        padding: 12px var(--spacing-md);
+        font-size: 14px;
+        min-height: 44px; /* iOS recommended touch target */
+        -webkit-tap-highlight-color: transparent;
+    }
+
+    .input-field, .input-small {
+        font-size: 16px; /* Prevents zoom on iOS */
+        padding: 12px;
+        min-height: 44px;
+    }
+
+    .seat {
+        padding: var(--spacing-md);
+        min-height: 70px; /* Larger for touch */
+        font-size: 14px;
+    }
+
+    /* Empty seats: make number more visible on tablet */
+    .seat:not(.occupied) .seat-number {
+        font-size: 13px;
+        font-weight: 600;
+    }
+
+    .seat-name {
+        font-size: 13px;
+    }
+
+    .seat-number {
+        font-size: 11px;
+    }
+
+    .student-item {
+        padding: var(--spacing-md);
+        min-height: 50px;
+        font-size: 14px;
+    }
+
+    .student-item .btn {
+        min-height: 36px;
+        padding: 6px 12px;
+    }
+
+    /* Make classroom grid scrollable on tablet */
+    .classroom-area {
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .classroom-grid {
+        min-width: 500px; /* Prevent grid from being too small */
+    }
+
+    /* Optimize toolbar for tablet */
+    .toolbar-group {
+        gap: var(--spacing-sm);
+    }
+}
+
+/* Mobile Devices (480px) */
+@media (max-width: 480px) {
+    body {
+        padding: 5px;
+    }
+
+    .container {
+        border-radius: 0;
+    }
+
+    .header {
+        padding: var(--spacing-md) var(--spacing-sm);
+    }
+
+    .header h1 {
+        font-size: 1.5rem;
+    }
+
+    .panel {
+        padding: var(--spacing-sm);
+    }
+
+    /* Stack all toolbar buttons vertically */
+    .toolbar {
+        padding: var(--spacing-sm);
+    }
+
+    .toolbar-group {
+        -webkit-box-orient: vertical;
+        -webkit-box-direction: normal;
+        -moz-box-orient: vertical;
+        -moz-box-direction: normal;
+        -ms-flex-direction: column;
+        flex-direction: column;
+        width: 100%;
+        gap: var(--spacing-xs);
+    }
+
+    .btn {
+        width: 100%;
+        justify-content: center;
+        min-height: 48px; /* Larger touch target on mobile */
+        font-size: 15px;
+    }
+
+    /* Compact input fields on mobile */
+    .input-field, .input-small {
+        width: 100%;
+        font-size: 16px; /* Prevents iOS zoom */
+        padding: 12px 10px;
+    }
+
+    .student-controls {
+        display: -webkit-box;
+        display: -moz-box;
+        display: -ms-flexbox;
+        display: flex;
+        -webkit-box-orient: vertical;
+        -webkit-box-direction: normal;
+        -moz-box-orient: vertical;
+        -moz-box-direction: normal;
+        -ms-flex-direction: column;
+        flex-direction: column;
+        gap: var(--spacing-xs);
+    }
+
+    .student-controls .btn {
+        width: 100%;
+    }
+
+    /* Optimize classroom grid for mobile */
+    .classroom-grid {
+        gap: 6px;
+        min-width: 100%;
+        padding: var(--spacing-xs);
+    }
+
+    .seat {
+        min-height: 60px;
+        padding: 8px;
+        font-size: 12px;
+    }
+
+    /* Hide "Empty" text on mobile for better space usage */
+    .seat:not(.occupied) .seat-name {
+        display: none;
+    }
+
+    /* Make seat number more prominent on empty seats */
+    .seat:not(.occupied) .seat-number {
+        font-size: 14px;
+        font-weight: 600;
+        opacity: 0.7;
+    }
+
+    .seat-name {
+        font-size: 11px;
+        word-break: break-word;
+    }
+
+    .seat-number {
+        font-size: 10px;
+    }
+
+    .seat-controls {
+        gap: 4px;
+    }
+
+    .seat-btn {
+        font-size: 10px;
+        padding: 4px 8px;
+        min-height: 32px;
+    }
+
+    /* Compact student list */
+    .student-list {
+        max-height: 200px;
+    }
+
+    .student-item {
+        padding: 10px;
+        font-size: 13px;
+    }
+
+    .student-item .btn {
+        min-height: 32px;
+        padding: 4px 10px;
+        font-size: 12px;
+    }
+
+    /* Hide less important labels on mobile */
+    label[for="rowCount"], label[for="colCount"] {
+        font-size: 13px;
+    }
+
+    /* Sidebar stats */
+    .sidebar-stats {
+        font-size: 13px;
+    }
+
+    /* Notification adjustments */
+    .notification {
+        font-size: 13px;
+        padding: 10px;
+        max-width: calc(100% - 20px);
+    }
+}
+
+/* Extra Small Mobile (360px) */
+@media (max-width: 360px) {
+    .header h1 {
+        font-size: 1.3rem;
+    }
+
+    .seat {
+        min-height: 55px;
+        padding: 6px;
+    }
+
+    /* Occupied seats: keep name readable */
+    .seat.occupied .seat-name {
+        font-size: 10px;
+    }
+
+    /* Empty seats: slightly bigger number */
+    .seat:not(.occupied) .seat-number {
+        font-size: 12px;
+    }
+
+    .btn {
+        font-size: 14px;
+        padding: 10px 8px;
+    }
+
+    .classroom-grid {
+        gap: 4px;
+    }
+}
+
+/* Landscape Mode Optimization */
+@media (max-height: 500px) and (orientation: landscape) {
+    .sidebar {
+        max-height: 250px;
+    }
+
+    .header {
+        padding: var(--spacing-sm) var(--spacing-md);
+    }
+
+    .header h1 {
+        font-size: 1.5rem;
+    }
+
+    .panel {
+        padding: var(--spacing-sm);
+    }
+
+    .student-list {
+        max-height: 150px;
+    }
+}
+
+/* ============================================
+   Reduced Motion
+   ============================================ */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        -webkit-animation-duration: 0.01ms !important;
+        -moz-animation-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+        -webkit-animation-iteration-count: 1 !important;
+        -moz-animation-iteration-count: 1 !important;
+        animation-iteration-count: 1 !important;
+        -webkit-transition-duration: 0.01ms !important;
+        -moz-transition-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}
+
+/* ============================================
+   High Contrast Mode
+   ============================================ */
+@media (prefers-contrast: high) {
+    .btn {
+        border: 2px solid currentColor;
+    }
+
+    .seat {
+        border-width: 3px;
+    }
+
+    .input-field {
+        border-width: 3px;
+    }
+}
+
+/* ============================================
+   Dark Mode Support (for future)
+   ============================================ */
+@media (prefers-color-scheme: dark) {
+    /* Keep current light theme for now */
+    /* Can be enhanced in future versions */
+}
+
+/* ============================================
+   Print Optimization
+   ============================================ */
+@page {
+    margin: 1cm;
+}
+
+/* ============================================
+   Performance Optimizations
+   ============================================ */
+.seat,
+.student-item,
+.btn {
+    will-change: transform;
+}
+
+.classroom-grid,
+.student-list {
+    -webkit-overflow-scrolling: touch;
+}
+
+/* Force GPU acceleration for animations */
+.seat:hover,
+.student-item:hover,
+.btn:hover {
+    -webkit-backface-visibility: hidden;
+    -moz-backface-visibility: hidden;
+    backface-visibility: hidden;
+    -webkit-perspective: 1000px;
+    -moz-perspective: 1000px;
+    perspective: 1000px;
+}

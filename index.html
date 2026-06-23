@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+
+    <!-- Mobile Web App Meta Tags -->
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="Seat Planner">
+
+    <!-- SEO Meta Tags -->
+    <title>Classroom Seat Planner - Professional Seating Management Tool</title>
+    <meta name="description" content="Professional classroom seating management tool with drag-and-drop interface, random assignment, seat locking, and PDF export for teachers.">
+    <meta name="keywords" content="classroom planner, seating chart, teacher tools, seat assignment, education software">
+    <meta name="author" content="Classroom Seat Planner">
+
+    <!-- Open Graph Meta Tags -->
+    <meta property="og:title" content="Classroom Seat Planner">
+    <meta property="og:description" content="Professional seating management tool for teachers">
+    <meta property="og:type" content="website">
+
+    <!-- Theme Color -->
+    <meta name="theme-color" content="#667eea">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🪑</text></svg>">
+
+    <!-- Stylesheet -->
+    <link rel="stylesheet" href="css/styles.css">
+
+    <!-- Preload critical resources -->
+    <link rel="preload" href="js/app.js" as="script">
+</head>
+<body>
+    <!-- Skip to main content for accessibility -->
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+
+    <div class="container">
+        <header class="header" role="banner">
+            <h1>Classroom Seat Planner</h1>
+            <p class="subtitle">Professional seating arrangement tool for teachers</p>
+        </header>
+
+        <div class="main-content" id="main-content">
+            <!-- Left Sidebar: Student List -->
+            <aside class="sidebar" role="complementary" aria-label="Student management">
+                <div class="panel">
+                    <h2 id="students-heading">Students</h2>
+
+                    <!-- Class Name Section -->
+                    <div class="class-name-section" style="margin-bottom: 15px;">
+                        <label for="className" style="display: block; margin-bottom: 5px; font-weight: 500;">Class Name:</label>
+                        <input
+                            type="text"
+                            id="className"
+                            name="className"
+                            placeholder="e.g., Math 101, Room 5A"
+                            class="input-field"
+                            maxlength="50"
+                            autocomplete="off"
+                            aria-label="Class name">
+                        <p class="current-class-name" id="currentClassName" style="margin-top: 8px; font-weight: 600; color: #667eea; min-height: 20px;" aria-live="polite"></p>
+                    </div>
+
+                    <div class="student-controls">
+                        <label for="studentName" class="visually-hidden">Student name</label>
+                        <input
+                            type="text"
+                            id="studentName"
+                            name="studentName"
+                            placeholder="Student name"
+                            class="input-field"
+                            maxlength="50"
+                            autocomplete="off"
+                            aria-required="true"
+                            aria-describedby="student-help">
+                        <span id="student-help" class="visually-hidden">Enter student name and press Add or Enter</span>
+                        <button id="addStudent" class="btn btn-primary" type="button" aria-label="Add student to list">
+                            Add Student
+                        </button>
+                    </div>
+                    <div
+                        id="studentList"
+                        class="student-list"
+                        role="list"
+                        aria-label="List of students"
+                        aria-live="polite">
+                    </div>
+                    <div class="sidebar-stats" role="status" aria-live="polite">
+                        <p>
+                            <span id="totalStudents" aria-label="Total students">0</span> students |
+                            <span id="seatedStudents" aria-label="Seated students">0</span> seated
+                        </p>
+                    </div>
+                </div>
+            </aside>
+
+            <!-- Main Area: Classroom Layout -->
+            <main class="classroom-area" role="main" aria-label="Classroom seating chart">
+                <div class="toolbar" role="toolbar" aria-label="Classroom controls">
+                    <div class="toolbar-group">
+                        <button id="randomAssign" class="btn btn-action" type="button" aria-label="Randomly assign all unseated students to empty seats">
+                            🎲 Random All
+                        </button>
+                        <button id="randomSingle" class="btn btn-action" type="button" aria-label="Assign one random student to one random seat">
+                            🎯 Random One
+                        </button>
+                        <button id="toggleClickAssign" class="btn btn-info" type="button" aria-label="Toggle click-to-assign random student mode">
+                            👆 Click to Assign
+                        </button>
+                        <button id="changeSeatColor" class="btn btn-info" type="button" aria-label="Change seat colors">
+                            🎨 Change Colors
+                        </button>
+                        <button id="clearSeats" class="btn btn-secondary" type="button" aria-label="Clear all seats">
+                            Clear All Seats
+                        </button>
+                        <button id="resetLayout" class="btn btn-secondary" type="button" aria-label="Reset layout to default">
+                            Reset Layout
+                        </button>
+                    </div>
+                    <div class="toolbar-group">
+                        <label for="rowCount">
+                            Rows:
+                            <input
+                                type="number"
+                                id="rowCount"
+                                name="rowCount"
+                                min="1"
+                                max="10"
+                                value="4"
+                                class="input-small"
+                                aria-label="Number of rows"
+                                aria-describedby="row-help">
+                        </label>
+                        <span id="row-help" class="visually-hidden">Enter number of rows between 1 and 10</span>
+
+                        <label for="colCount">
+                            Columns:
+                            <input
+                                type="number"
+                                id="colCount"
+                                name="colCount"
+                                min="1"
+                                max="10"
+                                value="6"
+                                class="input-small"
+                                aria-label="Number of columns"
+                                aria-describedby="col-help">
+                        </label>
+                        <span id="col-help" class="visually-hidden">Enter number of columns between 1 and 10</span>
+
+                        <button id="applyLayout" class="btn btn-primary" type="button" aria-label="Apply layout changes">
+                            Apply
+                        </button>
+                    </div>
+                    <div class="toolbar-group">
+                        <button id="exportPDF" class="btn btn-success" type="button" aria-label="Export seating chart to PDF">
+                            Export to PDF
+                        </button>
+                        <button id="saveData" class="btn btn-secondary" type="button" aria-label="Save current classroom data">
+                            Save
+                        </button>
+                        <button id="loadDemo" class="btn btn-secondary" type="button" aria-label="Load demo classroom data">
+                            Load Demo
+                        </button>
+                    </div>
+                </div>
+
+                <div class="classroom-container">
+                    <div class="front-label" role="heading" aria-level="2">Front of Classroom</div>
+                    <div
+                        id="classroom"
+                        class="classroom-grid"
+                        role="grid"
+                        aria-label="Classroom seating grid"
+                        aria-live="polite">
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <!-- Print Template (hidden from screen readers) -->
+    <div id="printTemplate" class="print-template" aria-hidden="true">
+        <div class="print-header">
+            <h1>Classroom Seating Chart</h1>
+            <p class="print-date"></p>
+        </div>
+        <div class="print-front">Front of Classroom</div>
+        <div id="printClassroom" class="print-classroom"></div>
+        <div class="print-footer">
+            Generated by Classroom Seat Planner
+        </div>
+    </div>
+
+    <!-- Loading Indicator (for future use) -->
+    <div id="loadingIndicator" class="loading-indicator" style="display: none;" aria-live="assertive" aria-busy="true">
+        <div class="spinner"></div>
+        <p>Loading...</p>
+    </div>
+
+    <!-- Main Application Script -->
+    <script src="js/app.js"></script>
+
+    <!-- No Script Fallback -->
+    <noscript>
+        <div style="padding: 20px; text-align: center; background: #fff3cd; border: 2px solid #ffc107; margin: 20px; border-radius: 8px;">
+            <h2>JavaScript Required</h2>
+            <p>This application requires JavaScript to function properly. Please enable JavaScript in your browser settings.</p>
+        </div>
+    </noscript>
+</body>
+</html>
